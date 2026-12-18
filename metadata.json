@@ -1,0 +1,8 @@
+{
+  "name": "NutriLife AI",
+  "description": "AI-powered health, nutrition analysis, food scanning, personalized meal planning, and wellness tracking platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

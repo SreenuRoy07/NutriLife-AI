@@ -1,0 +1,300 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private nutrition profile, biometric preferences, and daily targets for an authenticated NutriLife AI user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "age": { "type": "integer" },
+        "heightCm": { "type": "number" },
+        "weightKg": { "type": "number" },
+        "dietaryPreference": {
+          "type": "string",
+          "enum": ["vegetarian", "non_vegetarian", "eggetarian", "vegan", "pescatarian", "balanced"]
+        },
+        "allergies": { "type": "array", "description": "Up to 20 allergen strings" },
+        "restrictions": { "type": "array", "description": "Up to 20 dietary restriction strings" },
+        "fitnessGoal": {
+          "type": "string",
+          "enum": ["weight_management", "healthy_eating", "muscle_building", "balanced_diet", "dietary_variety"]
+        },
+        "activityLevel": {
+          "type": "string",
+          "enum": ["sedentary", "light", "moderate", "active", "very_active"]
+        },
+        "preferredCuisine": { "type": "string", "maxLength": 100 },
+        "dailyCalorieTarget": { "type": "integer" },
+        "dailyProteinTarget": { "type": "integer" },
+        "dailyCarbsTarget": { "type": "integer" },
+        "dailyFatTarget": { "type": "integer" },
+        "dailyWaterTargetMl": { "type": "integer" },
+        "personalizationEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "name",
+        "email",
+        "age",
+        "heightCm",
+        "weightKg",
+        "dietaryPreference",
+        "allergies",
+        "restrictions",
+        "fitnessGoal",
+        "activityLevel",
+        "preferredCuisine",
+        "dailyCalorieTarget",
+        "dailyProteinTarget",
+        "dailyCarbsTarget",
+        "dailyFatTarget",
+        "dailyWaterTargetMl",
+        "personalizationEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FoodAnalysis": {
+      "title": "FoodAnalysis",
+      "description": "Saved nutritional analysis from text food query, meal image scanner, packaged label scanner, alternatives finder, or food comparison.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["text", "image", "label", "alternative", "comparison"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "servingSize": { "type": "string", "maxLength": 120 },
+        "summary": { "type": "string", "maxLength": 2000 },
+        "calories": { "type": "number" },
+        "protein": { "type": "number" },
+        "carbs": { "type": "number" },
+        "fat": { "type": "number" },
+        "fiber": { "type": "number" },
+        "sugar": { "type": "number" },
+        "sodium": { "type": "number" },
+        "verdict": { "type": "string", "enum": ["GREEN", "YELLOW", "RED", "INFO"] },
+        "isEstimate": { "type": "boolean" },
+        "details": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "type",
+        "title",
+        "servingSize",
+        "summary",
+        "calories",
+        "protein",
+        "carbs",
+        "fat",
+        "fiber",
+        "sugar",
+        "sodium",
+        "verdict",
+        "isEstimate",
+        "details",
+        "createdAt"
+      ]
+    },
+    "NutritionLog": {
+      "title": "NutritionLog",
+      "description": "Individual daily food intake entry logged under breakfast, lunch, dinner, or snack.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "mealType": { "type": "string", "enum": ["breakfast", "lunch", "dinner", "snack"] },
+        "foodName": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "servingSize": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "calories": { "type": "number" },
+        "protein": { "type": "number" },
+        "carbs": { "type": "number" },
+        "fat": { "type": "number" },
+        "fiber": { "type": "number" },
+        "sugar": { "type": "number" },
+        "isEstimate": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "date",
+        "mealType",
+        "foodName",
+        "servingSize",
+        "calories",
+        "protein",
+        "carbs",
+        "fat",
+        "fiber",
+        "sugar",
+        "isEstimate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WellnessLog": {
+      "title": "WellnessLog",
+      "description": "Daily manual fitness, water intake, steps, and sleep tracking log keyed by YYYY-MM-DD.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "steps": { "type": "integer" },
+        "waterMl": { "type": "integer" },
+        "sleepHours": { "type": "number" },
+        "activeMinutes": { "type": "integer" },
+        "activities": { "type": "array", "description": "Up to 20 manual exercise entries" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "date",
+        "steps",
+        "waterMl",
+        "sleepHours",
+        "activeMinutes",
+        "activities",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MealPlan": {
+      "title": "MealPlan",
+      "description": "Personalized 5-meal daily plan generated by Gemini AI and saved by the user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "goal": { "type": "string", "maxLength": 80 },
+        "dietaryPreference": { "type": "string", "maxLength": 80 },
+        "cuisine": { "type": "string", "maxLength": 100 },
+        "totalCalories": { "type": "number" },
+        "meals": { "type": "array", "description": "Up to 7 structured meal objects" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "title",
+        "goal",
+        "dietaryPreference",
+        "cuisine",
+        "totalCalories",
+        "meals",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedRecipe": {
+      "title": "SavedRecipe",
+      "description": "AI-generated healthy recipe saved to the user's recipe library.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "ingredientsInput": { "type": "string", "maxLength": 400 },
+        "ingredients": { "type": "array", "description": "Up to 30 ingredient lines" },
+        "instructions": { "type": "array", "description": "Up to 20 step strings" },
+        "cookingTimeMin": { "type": "integer" },
+        "servingSize": { "type": "string", "maxLength": 80 },
+        "calories": { "type": "number" },
+        "protein": { "type": "number" },
+        "carbs": { "type": "number" },
+        "fat": { "type": "number" },
+        "category": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "name",
+        "ingredientsInput",
+        "ingredients",
+        "instructions",
+        "cookingTimeMin",
+        "servingSize",
+        "calories",
+        "protein",
+        "carbs",
+        "fat",
+        "category",
+        "createdAt"
+      ]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "Conversation thread with NUTRI AI nutritionist.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "language": { "type": "string", "enum": ["en", "hi"] },
+        "lastMessagePreview": { "type": "string", "maxLength": 240 },
+        "messageCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "title",
+        "language",
+        "lastMessagePreview",
+        "messageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual user or NUTRI AI assistant message inside a chat session.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sessionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 12000 },
+        "language": { "type": "string", "enum": ["en", "hi"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "sessionId", "role", "content", "language", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile and nutrition preferences."
+    },
+    "/users/{userId}/foodAnalyses/{analysisId}": {
+      "schema": { "$ref": "#/entities/FoodAnalysis" },
+      "description": "Saved food analyses, meal image scans, label OCR scans, alternatives, and comparisons."
+    },
+    "/users/{userId}/nutritionLogs/{logId}": {
+      "schema": { "$ref": "#/entities/NutritionLog" },
+      "description": "Daily meal and calorie tracking logs."
+    },
+    "/users/{userId}/wellnessLogs/{dateId}": {
+      "schema": { "$ref": "#/entities/WellnessLog" },
+      "description": "Daily manual activity, steps, water, and sleep logs."
+    },
+    "/users/{userId}/mealPlans/{planId}": {
+      "schema": { "$ref": "#/entities/MealPlan" },
+      "description": "Saved personalized AI meal plans."
+    },
+    "/users/{userId}/recipes/{recipeId}": {
+      "schema": { "$ref": "#/entities/SavedRecipe" },
+      "description": "Saved AI-generated recipes."
+    },
+    "/users/{userId}/chatSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ChatSession" },
+      "description": "NUTRI AI chat conversation metadata."
+    },
+    "/users/{userId}/chatSessions/{sessionId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a NUTRI AI chat session."
+    }
+  }
+}
